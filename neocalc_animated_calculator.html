@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoCalc — Modern Animated Calculator</title>
+  <!-- Google Fonts for clean UI and monospace display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-pink: #f8a4d8;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --danger: #fb7185;
+      --btn-num: rgba(255, 255, 255, 0.09);
+      --btn-hover: rgba(255, 255, 255, 0.18);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated Floating Gradient Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.45;
+      z-index: 0;
+      animation: floatBlob 11s infinite ease-in-out alternate;
+      pointer-events: none;
+    }
+
+    .blob-pink {
+      width: 340px;
+      height: 340px;
+      background: var(--accent-pink);
+      top: -90px;
+      left: -80px;
+    }
+
+    .blob-purple {
+      width: 380px;
+      height: 380px;
+      background: var(--accent-purple);
+      bottom: -110px;
+      right: -80px;
+      animation-delay: -4s;
+    }
+
+    .blob-cyan {
+      width: 260px;
+      height: 260px;
+      background: var(--accent-cyan);
+      bottom: 18%;
+      left: 12%;
+      animation-duration: 14s;
+    }
+
+    @keyframes floatBlob {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(45px, 32px) scale(1.12);
+      }
+    }
+
+    /* Glassmorphic Calculator Container */
+    .calculator-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      animation: cardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header */
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .calc-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .status-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .status-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: 0.85;
+    }
+    .status-dots span:nth-child(1) {
+      background: #fb7185;
+    }
+    .status-dots span:nth-child(2) {
+      background: #fbbf24;
+    }
+    .status-dots span:nth-child(3) {
+      background: #34d399;
+    }
+
+    /* Dual Display Screen */
+    .display {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.4rem;
+      text-align: right;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      word-break: break-all;
+      overflow: hidden;
+    }
+
+    .history-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 1.3rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .main-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+
+    .main-display.pop {
+      animation: popText 0.18s ease-out;
+    }
+
+    .main-display.error {
+      color: var(--danger);
+      font-size: 1.6rem;
+    }
+
+    @keyframes popText {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.06);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* CSS Grid Button Layout */
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    button {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      height: 64px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      background: var(--btn-num);
+      color: var(--text-main);
+      cursor: pointer;
+      transition:
+        transform 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover {
+      background: var(--btn-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    button:active {
+      transform: scale(0.92);
+    }
+
+    .btn-clear {
+      background: rgba(251, 113, 133, 0.18);
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+
+    .btn-clear:hover {
+      background: rgba(251, 113, 133, 0.32);
+    }
+
+    .btn-back {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-back:hover {
+      background: rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-operator {
+      background: rgba(139, 92, 246, 0.25);
+      color: #ddd6fe;
+      border-color: rgba(139, 92, 246, 0.4);
+      font-size: 1.45rem;
+    }
+
+    .btn-operator:hover {
+      background: rgba(139, 92, 246, 0.42);
+    }
+
+    .btn-equal {
+      grid-row: span 2;
+      height: auto;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+      color: #ffffff;
+      border: none;
+      font-size: 1.65rem;
+      box-shadow: 0 10px 24px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-equal:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 14px 28px rgba(248, 164, 216, 0.45);
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1.2rem;
+    }
+
+    /* Responsive adjustments for smaller mobile screens */
+    @media (max-width: 420px) {
+      .calculator-wrapper {
+        padding: 1.35rem;
+        border-radius: 24px;
+      }
+
+      .main-display {
+        font-size: 1.95rem;
+      }
+
+      button {
+        height: 58px;
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Floating Gradient Blobs -->
+  <div class="blob blob-pink"></div>
+  <div class="blob blob-purple"></div>
+  <div class="blob blob-cyan"></div>
+
+  <!-- Calculator App Card -->
+  <main class="calculator-wrapper" aria-label="NeoCalc Calculator">
+    <div class="calc-header">
+      <div class="calc-title">NeoCalc</div>
+      <div class="status-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Dual Display Screen -->
+    <div class="display" role="region" aria-live="polite">
+      <div class="history-display" id="historyDisplay"></div>
+      <div class="main-display" id="mainDisplay">0</div>
+    </div>
+
+    <!-- CSS Grid Buttons -->
+    <div class="buttons-grid">
+      <button type="button" class="btn-clear" onclick="clearAll()" aria-label="Clear all">AC</button>
+      <button type="button" class="btn-back" onclick="backspace()" aria-label="Backspace">⌫</button>
+      <button type="button" class="btn-operator" onclick="appendOperator('/')" aria-label="Divide">÷</button>
+      <button type="button" class="btn-operator" onclick="appendOperator('*')" aria-label="Multiply">×</button>
+
+      <button type="button" onclick="appendNumber('7')">7</button>
+      <button type="button" onclick="appendNumber('8')">8</button>
+      <button type="button" onclick="appendNumber('9')">9</button>
+      <button type="button" class="btn-operator" onclick="appendOperator('-')" aria-label="Subtract">−</button>
+
+      <button type="button" onclick="appendNumber('4')">4</button>
+      <button type="button" onclick="appendNumber('5')">5</button>
+      <button type="button" onclick="appendNumber('6')">6</button>
+      <button type="button" class="btn-operator" onclick="appendOperator('+')" aria-label="Add">+</button>
+
+      <button type="button" onclick="appendNumber('1')">1</button>
+      <button type="button" onclick="appendNumber('2')">2</button>
+      <button type="button" onclick="appendNumber('3')">3</button>
+      <button type="button" class="btn-equal" onclick="calculate()" aria-label="Equals">=</button>
+
+      <button type="button" class="btn-zero" onclick="appendNumber('0')">0</button>
+      <button type="button" onclick="appendDecimal()" aria-label="Decimal point">.</button>
+    </div>
+
+    <div class="hint">Supports mouse clicks, touch &amp; keyboard shortcuts</div>
+  </main>
+
+  <script>
+    const mainDisplay = document.getElementById('mainDisplay');
+    const historyDisplay = document.getElementById('historyDisplay');
+
+    let expression = '';
+    let isResultShown = false;
+
+    // Trigger pop-in text animation on the main display
+    function triggerPop() {
+      mainDisplay.classList.remove('pop');
+      void mainDisplay.offsetWidth; // Force reflow
+      mainDisplay.classList.add('pop');
+    }
+
+    // Format expression with friendly math symbols for display
+    function formatSymbols(str) {
+      return str.replace(/\*/g, '×').replace(/\//g, '÷').replace(/-/g, '−');
+    }
+
+    // Update the main display screen
+    function updateDisplay(text = null, isError = false) {
+      mainDisplay.classList.toggle('error', isError);
+      if (text !== null) {
+        mainDisplay.textContent = text;
+      } else {
+        mainDisplay.textContent = formatSymbols(expression) || '0';
+      }
+      triggerPop();
+    }
+
+    // Append numeric digit (0-9)
+    function appendNumber(num) {
+      if (isResultShown || mainDisplay.classList.contains('error')) {
+        expression = '';
+        historyDisplay.textContent = '';
+        isResultShown = false;
+      }
+      if (expression === '0' && num === '0') return;
+      if (expression === '0') expression = '';
+      expression += num;
+      updateDisplay();
+    }
+
+    // Append decimal point while preventing duplicate dots in the same number
+    function appendDecimal() {
+      if (isResultShown || mainDisplay.classList.contains('error')) {
+        expression = '0';
+        historyDisplay.textContent = '';
+        isResultShown = false;
+      }
+      const parts = expression.split(/[\+\-\*\/]/);
+      const currentSegment = parts[parts.length - 1];
+      if (currentSegment.includes('.')) return;
+
+      expression += currentSegment === '' ? '0.' : '.';
+      updateDisplay();
+    }
+
+    // Append arithmetic operator with chaining support
+    function appendOperator(op) {
+      if (mainDisplay.classList.contains('error')) {
+        expression = '';
+        mainDisplay.classList.remove('error');
+      }
+      if (isResultShown) {
+        isResultShown = false;
+        historyDisplay.textContent = '';
+      }
+      if (expression === '' && op !== '-') return;
+
+      const lastChar = expression.slice(-1);
+      if (['+', '-', '*', '/'].includes(lastChar)) {
+        expression = expression.slice(0, -1) + op;
+      } else {
+        expression += op;
+      }
+      updateDisplay();
+    }
+
+    // Reset calculator completely
+    function clearAll() {
+      expression = '';
+      isResultShown = false;
+      historyDisplay.textContent = '';
+      updateDisplay('0');
+    }
+
+    // Remove the last entered character
+    function backspace() {
+      if (mainDisplay.classList.contains('error') || isResultShown) {
+        clearAll();
+        return;
+      }
+      expression = expression.slice(0, -1);
+      updateDisplay();
+    }
+
+    // Evaluate expression safely with error handling
+    function calculate() {
+      if (expression === '') return;
+
+      // Strip trailing operator if user hits "=" right after an operator
+      const lastChar = expression.slice(-1);
+      if (['+', '-', '*', '/'].includes(lastChar)) {
+        expression = expression.slice(0, -1);
+      }
+
+      if (expression === '') return;
+
+      // Explicitly detect division by zero (e.g., 5/0 or 10/0.0)
+      if (/\/0(?![.\d])/.test(expression)) {
+        historyDisplay.textContent = formatSymbols(expression);
+        updateDisplay('Error: ÷ by 0', true);
+        expression = '';
+        isResultShown = true;
+        return;
+      }
+
+      try {
+        const result = Function('"use strict"; return (' + expression + ')')();
+
+        if (!Number.isFinite(result)) {
+          historyDisplay.textContent = formatSymbols(expression);
+          updateDisplay('Error: ÷ by 0', true);
+          expression = '';
+          isResultShown = true;
+          return;
+        }
+
+        const formattedResult = Number.isInteger(result)
+          ? result.toString()
+          : parseFloat(result.toFixed(8)).toString();
+
+        historyDisplay.textContent = formatSymbols(expression) + ' =';
+        expression = formattedResult;
+        isResultShown = true;
+        updateDisplay(formattedResult);
+      } catch (err) {
+        updateDisplay('Invalid Expr', true);
+        expression = '';
+        isResultShown = true;
+      }
+    }
+
+    // Full Keyboard Support
+    document.addEventListener('keydown', (e) => {
+      if (e.key >= '0' && e.key <= '9') {
+        appendNumber(e.key);
+      } else if (e.key === '.') {
+        appendDecimal();
+      } else if (['+', '-', '*', '/'].includes(e.key)) {
+        appendOperator(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        calculate();
+      } else if (e.key === 'Backspace') {
+        backspace();
+      } else if (e.key === 'Escape') {
+        clearAll();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThermoFlow — Temperature Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #F0F7FF;
+      --bg-gradient: linear-gradient(135deg, #E6F2FF 0%, #F5FAFF 50%, #DCEEFF 100%);
+      --card-bg: #FFFFFF;
+      --blue-primary: #2563EB;
+      --blue-light: #38BDF8;
+      --blue-soft: #E0F2FE;
+      --blue-deep: #1E3A8A;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --border-color: #CBD5E1;
+      --error-bg: #FEE2E2;
+      --error-text: #B91C1C;
+      --error-border: #FCA5A5;
+      --shadow-lg: 0 20px 45px rgba(37, 99, 235, 0.12);
+      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.05);
+      --radius-lg: 24px;
+      --radius-md: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.6);
+      padding: 1.2rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-tag {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    .hero-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .hero-intro h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.8px;
+    }
+
+    .hero-intro h1 span {
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-intro p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+    }
+
+    /* Main App Grid */
+    .converter-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(203, 213, 225, 0.55);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    /* Form Controls */
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .input-wrapper {
+      display: flex;
+      gap: 0.9rem;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 0.95rem 1.15rem;
+      font-size: 1.05rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: #F8FBFF;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--blue-primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .unit-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .unit-btn {
+      padding: 0.85rem 0.6rem;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      background: #F8FBFF;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .unit-btn:hover {
+      border-color: var(--blue-light);
+      color: var(--blue-primary);
+    }
+
+    .unit-btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+    }
+
+    /* Action Buttons */
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+
+    .btn-convert {
+      flex: 2;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, var(--blue-primary), var(--blue-light));
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-convert:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-reset {
+      flex: 1;
+      padding: 1rem;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-reset:hover {
+      background: #E2E8F0;
+      color: var(--text-dark);
+    }
+
+    /* Error Box */
+    .error-box {
+      display: none;
+      margin-top: 1.2rem;
+      padding: 0.95rem 1.15rem;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .error-box.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Results Panel */
+    .results-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, #F0F7FF, #FFFFFF);
+      border: 1.5px solid #BFDBFE;
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease;
+    }
+
+    .result-box:hover {
+      transform: translateX(4px);
+    }
+
+    .result-box.primary-result {
+      background: linear-gradient(135deg, var(--blue-primary), #1D4ED8);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .result-sub {
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+
+    .result-value {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Quick Reference Info */
+    .info-section {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      padding: 1.6rem;
+      border-radius: 18px;
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      color: var(--blue-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(203, 213, 225, 0.5);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 920px) {
+      .converter-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .info-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .card {
+        padding: 1.6rem;
+      }
+
+      .unit-pills {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">🌡️</div>
+        ThermoFlow
+      </div>
+      <div class="nav-tag">Precision Converter</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-intro">
+      <h1>Smart <span>Temperature</span> Converter</h1>
+      <p>Instantly convert temperatures between Celsius, Fahrenheit, and Kelvin with built-in input and absolute zero validation.</p>
+    </div>
+
+    <div class="converter-layout">
+      <!-- Left: Input Card -->
+      <div class="card">
+        <h2 class="card-title">Enter Temperature</h2>
+        <p class="card-subtitle">Type a numeric value and choose its starting unit below.</p>
+
+        <div class="input-group">
+          <label for="tempInput">Temperature Value</label>
+          <input type="text" id="tempInput" placeholder="e.g. 25, -10.5, 100" autocomplete="off" />
+        </div>
+
+        <div class="input-group">
+          <label>Select Input Unit</label>
+          <div class="unit-pills">
+            <button type="button" class="unit-btn active" data-unit="C">Celsius (°C)</button>
+            <button type="button" class="unit-btn" data-unit="F">Fahrenheit (°F)</button>
+            <button type="button" class="unit-btn" data-unit="K">Kelvin (K)</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-convert" id="convertBtn">Convert Temperature</button>
+          <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="error-box" id="errorBox" role="alert"></div>
+      </div>
+
+      <!-- Right: Results Card -->
+      <div class="card">
+        <h2 class="card-title">Conversion Results</h2>
+        <p class="card-subtitle">Live converted values displayed across all three scales.</p>
+
+        <div class="results-grid">
+          <div class="result-box primary-result">
+            <div>
+              <div class="result-label">Celsius</div>
+              <div class="result-sub">Water freezes at 0°C</div>
+            </div>
+            <div class="result-value" id="resC">— °C</div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="result-label">Fahrenheit</div>
+              <div class="result-sub">Water freezes at 32°F</div>
+            </div>
+            <div class="result-value" id="resF">— °F</div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="result-label">Kelvin</div>
+              <div class="result-sub">Absolute zero is 0 K</div>
+            </div>
+            <div class="result-value" id="resK">— K</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reference Info Cards -->
+    <div class="info-section">
+      <div class="info-card">
+        <h3>❄️ Absolute Zero Limit</h3>
+        <p>Nothing can be colder than absolute zero: <strong>-273.15°C</strong>, <strong>-459.67°F</strong>, or <strong>0 K</strong>.</p>
+      </div>
+      <div class="info-card">
+        <h3>💧 Boiling Point of Water</h3>
+        <p>At sea level, water boils at <strong>100°C</strong>, which equals <strong>212°F</strong> and <strong>373.15 K</strong>.</p>
+      </div>
+      <div class="info-card">
+        <h3>📐 Accurate Formulas</h3>
+        <p>Calculations use standard scientific conversion equations rounded cleanly to 2 decimal places.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 ThermoFlow Temperature Converter — Built with HTML5, CSS3 &amp; JavaScript.
+  </footer>
+
+  <script>
+    const tempInput = document.getElementById('tempInput');
+    const unitButtons = document.querySelectorAll('.unit-btn');
+    const convertBtn = document.getElementById('convertBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const errorBox = document.getElementById('errorBox');
+    const resC = document.getElementById('resC');
+    const resF = document.getElementById('resF');
+    const resK = document.getElementById('resK');
+
+    let selectedUnit = 'C';
+
+    // Handle unit pill selection
+    unitButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        unitButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedUnit = btn.getAttribute('data-unit');
+        clearError();
+      });
+    });
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add('show');
+    }
+
+    function clearError() {
+      errorBox.textContent = '';
+      errorBox.classList.remove('show');
+    }
+
+    function formatNum(num) {
+      return Number(num.toFixed(2));
+    }
+
+    function convertTemperature() {
+      clearError();
+      const rawValue = tempInput.value.trim();
+
+      // Input Validation: Empty or non-numeric check
+      if (rawValue === '') {
+        showError('⚠️ Please enter a temperature value before converting.');
+        return;
+      }
+
+      const value = Number(rawValue);
+      if (Number.isNaN(value) || !Number.isFinite(value)) {
+        showError('⚠️ Invalid input! Please enter a valid number (for example: 25 or -12.5).');
+        return;
+      }
+
+      let celsius, fahrenheit, kelvin;
+
+      // Absolute Zero Validation & Conversions
+      if (selectedUnit === 'C') {
+        if (value < -273.15) {
+          showError('❄️ Temperature cannot be below absolute zero (-273.15 °C).');
+          return;
+        }
+        celsius = value;
+        fahrenheit = (value * 9) / 5 + 32;
+        kelvin = value + 273.15;
+      } else if (selectedUnit === 'F') {
+        if (value < -459.67) {
+          showError('❄️ Temperature cannot be below absolute zero (-459.67 °F).');
+          return;
+        }
+        fahrenheit = value;
+        celsius = ((value - 32) * 5) / 9;
+        kelvin = celsius + 273.15;
+      } else if (selectedUnit === 'K') {
+        if (value < 0) {
+          showError('❄️ Temperature in Kelvin cannot be negative (absolute zero is 0 K).');
+          return;
+        }
+        kelvin = value;
+        celsius = value - 273.15;
+        fahrenheit = (celsius * 9) / 5 + 32;
+      }
+
+      // Display Results
+      resC.textContent = `${formatNum(celsius)} °C`;
+      resF.textContent = `${formatNum(fahrenheit)} °F`;
+      resK.textContent = `${formatNum(kelvin)} K`;
+    }
+
+    convertBtn.addEventListener('click', convertTemperature);
+
+    // Allow pressing Enter to convert
+    tempInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        convertTemperature();
+      }
+    });
+
+    // Reset button
+    resetBtn.addEventListener('click', () => {
+      tempInput.value = '';
+      clearError();
+      resC.textContent = '— °C';
+      resF.textContent = '— °F';
+      resK.textContent = '— K';
+      tempInput.focus();
+    });
+  </script>
+
+</body>
+</html>

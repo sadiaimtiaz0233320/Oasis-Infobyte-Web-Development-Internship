@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadia Imtiaz | Software Engineer & Frontend Developer</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. DYNAMIC GLOBAL THEME VARIABLES
+           ========================================== */
+        :root {
+            --bg-primary: #FAF7F2;
+            --bg-secondary: #F4EBE1;
+            --bg-card: #FFFFFF;
+            --accent-blush: #E8C5C8;
+            --accent-rose: #D4A3A8;
+            --accent-dark: #8C535A;
+            --text-main: #2D2727;
+            --text-muted: #6B6363;
+            --border-color: #E8E0D8;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1);
+            --transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* Enforce Full Page Color Changes Globally */
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary) !important;
+            color: var(--text-main) !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           2. SPLASH SCREEN LOGO
+           ========================================== */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-primary) !important;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease, var(--transition);
+        }
+
+        .splash-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            letter-spacing: 2px;
+            animation: fadeInScale 1.5s ease-in-out infinite alternate;
+            text-align: center;
+        }
+
+        .splash-logo span {
+            color: var(--accent-rose);
+        }
+
+        @keyframes fadeInScale {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* ==========================================
+           3. COMPACT THEME CHANGER WIDGET
+           ========================================== */
+        .color-changer-widget {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            background: var(--bg-card) !important;
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .color-changer-widget label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 5px;
+        }
+
+        .color-btn {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 0 1px var(--border-color);
+            transition: transform 0.2s ease;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.3);
+        }
+
+        /* ==========================================
+           4. HEADER & NAV
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-primary) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 65px;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+        }
+
+        .logo span {
+            color: var(--accent-rose);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            align-items: center;
+            margin-right: 250px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.88rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-dark);
+        }
+
+        .linkedin-nav-btn {
+            background-color: #0A66C2;
+            color: #FFFFFF !important;
+            padding: 5px 12px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem !important;
+        }
+
+        /* ==========================================
+           5. CLEAN CENTERED HERO (NO IMAGE)
+           ========================================== */
+        .hero {
+            padding: 150px 0 90px;
+            text-align: center;
+            background-color: var(--bg-primary) !important;
+            transition: var(--transition);
+        }
+
+        .hero-text {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            background-color: var(--accent-blush);
+            color: var(--accent-dark);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 18px;
+            color: var(--text-main);
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-dark);
+            color: #ffffff !important;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid var(--accent-dark);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-rose);
+            border-color: var(--accent-rose);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-main);
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        /* ==========================================
+           6. SECTIONS WITH FULL BG COLOR MATCHING
+           ========================================== */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--bg-secondary) !important;
+            transition: var(--transition);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--bg-card) !important;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .card h3 {
+            margin-bottom: 18px;
+            color: var(--accent-dark);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-item {
+            margin-bottom: 18px;
+            border-left: 2px solid var(--accent-blush);
+            padding-left: 14px;
+        }
+
+        .timeline-date {
+            font-size: 0.78rem;
+            color: var(--accent-dark);
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .skills-tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background-color: var(--bg-primary) !important;
+            border: 1px solid var(--border-color);
+            padding: 5px 14px;
+            border-radius: 18px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .projects-section {
+            padding: 80px 0;
+            background-color: var(--bg-primary) !important;
+            transition: var(--transition);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--bg-card) !important;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .project-header {
+            background: var(--bg-secondary) !important;
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .project-content {
+            padding: 22px;
+            flex: 1;
+        }
+
+        .case-study-list {
+            list-style: none;
+            margin: 12px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 0;
+        }
+
+        .case-study-list li {
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .case-study-list li::before {
+            content: "•";
+            color: var(--accent-dark);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .contact-section {
+            padding: 80px 0;
+            background-color: var(--bg-secondary) !important;
+            transition: var(--transition);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 35px;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .contact-detail-item i {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-blush);
+            color: var(--accent-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .direct-email-card {
+            background-color: var(--bg-primary) !important;
+            border: 1px dashed var(--accent-rose);
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 18px;
+            transition: var(--transition);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--bg-primary) !important;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        footer {
+            background-color: var(--bg-primary) !important;
+            border-top: 1px solid var(--border-color);
+            padding: 25px 0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                margin-right: 0;
+            }
+            .color-changer-widget {
+                top: auto;
+                bottom: 15px;
+                right: 15px;
+            }
+            .hero {
+                padding-top: 120px;
+            }
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SPLASH SCREEN LOGO -->
+    <div id="splash-screen">
+        <div class="splash-logo">Sadia Imtiaz<span>.</span></div>
+    </div>
+
+    <!-- COMPACT THEME CHANGER WIDGET -->
+    <div class="color-changer-widget">
+        <label>Theme:</label>
+        <div class="color-options">
+            <div class="color-btn" style="background: #E8C5C8;" onclick="changeTheme('blush')" title="Blush Pink"></div>
+            <div class="color-btn" style="background: #D4AF37;" onclick="changeTheme('gold')" title="Gold"></div>
+            <div class="color-btn" style="background: #A88BEB;" onclick="changeTheme('purple')" title="Purple"></div>
+            <div class="color-btn" style="background: #769FCD;" onclick="changeTheme('blue')" title="Blue"></div>
+            <div class="color-btn" style="background: #9BB0A5;" onclick="changeTheme('sage')" title="Sage"></div>
+            <div class="color-btn" style="background: #1C523B;" onclick="changeTheme('emerald')" title="Emerald"></div>
+            <div class="color-btn" style="background: #C85A5A;" onclick="changeTheme('red')" title="Red"></div>
+            <div class="color-btn" style="background: #181616;" onclick="changeTheme('dark')" title="Dark Mode"></div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAV -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Sadia Imtiaz<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="https://linkedin.com" target="_blank" class="linkedin-nav-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CLEAN HERO SECTION (NO IMAGE) -->
+    <section class="hero container">
+        <div class="hero-text">
+            <span class="hero-tag">Software Engineering Student & Frontend Developer</span>
+            <h1>Building Conversion-Focused Web Interfaces</h1>
+            <p>I am a Software Engineering student at Riphah International University, Islamabad, specializing in React.js, modern UI/UX architecture, database design, and content strategy.</p>
+            <div class="hero-btn-group">
+                <a href="#contact" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Direct Email Me</a>
+                <a href="https://linkedin.com" target="_blank" class="btn-secondary"><i class="fa-brands fa-linkedin"></i> LinkedIn Profile</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Profile & Education</h2>
+            <p class="section-subtitle">Academic background, leadership roles, and technical expertise.</p>
+
+            <div class="about-grid">
+                <div class="card">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Education & Leadership</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-date">RIPHAH INTERNATIONAL UNIVERSITY, ISLAMABAD</div>
+                        <h4>BS Software Engineering</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Gulberg Greens Campus. Specializing in Software Design, Database Architecture, System Analysis & Software Testing.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">UNIVERSITY MEDIA TEAM</div>
+                        <h4>Media Sub-Head</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Overseeing media coverage, visual content direction, and documentation across campus events.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-laptop-code"></i> Professional Services</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-date">FIVERR & FREELANCE</div>
+                        <h4>Frontend Developer & Content Writer</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Building high-converting landing pages, responsive React UI components, single-page sites, and structured technical documentation.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">DECODELAB</div>
+                        <h4>Java Developer Intern</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Completed practical development tasks using Java core OOP concepts, logic building, and backend algorithms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS & EXPERIENCE SECTION -->
+    <section class="about-section" id="skills" style="background-color: var(--bg-primary) !important; padding-top: 0;">
+        <div class="container">
+            <div class="about-grid" id="experience">
+                <div class="card">
+                    <h3><i class="fa-solid fa-briefcase"></i> Experience Summary</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-date">JULY 2026</div>
+                        <h4>Aptura Tech Solutions — Frontend Intern</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Developed full-stack admin dashboards, responsive UI modules, and e-commerce management platforms during 1-Month Internship Program (Batch 02).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">MAY 2026 - JULY 2026</div>
+                        <h4>IEEE Testing & Documentation Lead</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">Authored IEEE 829 testing reports, compiled 25+ module test cases, defect logs, Jest tests, and Postman API benchmarking.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fa-solid fa-layer-group"></i> Complete Tech Stack</h3>
+                    <p style="font-size: 0.85rem; font-weight: 600; color: var(--accent-dark); margin-top: 10px;">Frontend & Design:</p>
+                    <div class="skills-tag-cloud">
+                        <span class="tag">HTML5 / CSS3</span>
+                        <span class="tag">JavaScript (ES6+)</span>
+                        <span class="tag">React.js</span>
+                        <span class="tag">Tailwind CSS</span>
+                        <span class="tag">Bootstrap 5</span>
+                        <span class="tag">Dark / Neon Glassmorphism</span>
+                        <span class="tag">Canva</span>
+                    </div>
+
+                    <p style="font-size: 0.85rem; font-weight: 600; color: var(--accent-dark); margin-top: 15px;">Backend, DB & Tools:</p>
+                    <div class="skills-tag-cloud">
+                        <span class="tag">PHP</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express.js</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">MS Access</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">Postman API</span>
+                        <span class="tag">Jest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects & Deliverables</h2>
+            <p class="section-subtitle">Academic projects, web applications, and system designs.</p>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fa-solid fa-list-check" style="font-size: 1.6rem; color: var(--accent-dark);"></i>
+                        <span style="font-size: 0.72rem; background: var(--accent-blush); color: var(--accent-dark); padding: 3px 8px; border-radius: 10px; font-weight: 600;">IEEE Documented</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Smart Job Management System</h3>
+                        <div class="project-role" style="font-size: 0.8rem; color: var(--accent-dark); font-weight: 600;">Software Testing & Optimization</div>
+                        <ul class="case-study-list">
+                            <li>Created 25 full module test cases using Jest & Postman.</li>
+                            <li>Implemented GZIP compression, code splitting, & database indexing.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fa-solid fa-calendar-check" style="font-size: 1.6rem; color: var(--accent-dark);"></i>
+                        <span style="font-size: 0.72rem; background: var(--accent-blush); color: var(--accent-dark); padding: 3px 8px; border-radius: 10px; font-weight: 600;">Web App</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Rockstar Planner</h3>
+                        <div class="project-role" style="font-size: 0.8rem; color: var(--accent-dark); font-weight: 600;">Productivity Dashboard</div>
+                        <ul class="case-study-list">
+                            <li>Habit tracker, Pomodoro timer, mood logging, & study hour counters.</li>
+                            <li>Dual-gradient aesthetics with dark mode support.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <i class="fa-solid fa-cart-shopping" style="font-size: 1.6rem; color: var(--accent-dark);"></i>
+                        <span style="font-size: 0.72rem; background: var(--accent-blush); color: var(--accent-dark); padding: 3px 8px; border-radius: 10px; font-weight: 600;">E-Commerce</span>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Lasani E-Commerce Platform</h3>
+                        <div class="project-role" style="font-size: 0.8rem; color: var(--accent-dark); font-weight: 600;">Full-Stack Web App</div>
+                        <ul class="case-study-list">
+                            <li>Interactive web shopping interface with item cart system.</li>
+                            <li>Dynamic recipe display sections and product categorizations.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Send a message directly to my email or reach out through LinkedIn.</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>I am open to web development projects, technical content writing assignments, and software engineering opportunities.</p>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <strong>Email Directly</strong>
+                            <p style="margin: 0; font-size: 0.9rem;">
+                                <a href="mailto:sadia.imtiaz@example.com" style="color: var(--accent-dark); font-weight: 600;">sadia.imtiaz@example.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <div>
+                            <strong>LinkedIn Profile</strong>
+                            <p style="margin: 0; font-size: 0.9rem;">
+                                <a href="https://linkedin.com" target="_blank" style="color: var(--accent-dark); font-weight: 600;">Sadia Imtiaz on LinkedIn</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="direct-email-card">
+                        <h4 style="margin-bottom: 6px; font-size: 0.95rem; color: var(--accent-dark);"><i class="fa-solid fa-bolt"></i> Quick Direct Email</h4>
+                        <p style="font-size: 0.82rem; margin-bottom: 12px;">Clicking below opens your default mail client with my address pre-filled:</p>
+                        <a href="mailto:sadia.imtiaz@example.com?subject=Project%20Inquiry%20for%20Sadia%20Imtiaz" class="btn-primary" style="font-size: 0.82rem; padding: 7px 16px;">
+                            <i class="fa-solid fa-envelope-open-text"></i> Open Email Client
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form card">
+                    <h3 style="font-size: 1.15rem; margin-bottom: 12px;"><i class="fa-solid fa-paper-plane"></i> Send Direct Message</h3>
+                    
+                    <form action="https://formspree.io/f/your-form-id" method="POST" id="direct-email-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email Address</label>
+                            <input type="email" id="email" name="_replyto" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Web Development Project / Job Inquiry" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="3" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 5px;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Email Directly
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Sadia Imtiaz — Software Engineer & Frontend Developer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS FOR FULL PAGE COLOR SWITCHING & SPLASH SCREEN -->
+    <script>
+        // Splash Screen Hide
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+            }, 1800);
+        });
+
+        // Dynamic 100% Page Theme Switcher
+        function changeTheme(theme) {
+            const root = document.documentElement;
+            
+            const themes = {
+                blush: {
+                    '--bg-primary': '#FAF7F2',
+                    '--bg-secondary': '#F4EBE1',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#E8C5C8',
+                    '--accent-rose': '#D4A3A8',
+                    '--accent-dark': '#8C535A',
+                    '--text-main': '#2D2727',
+                    '--text-muted': '#6B6363',
+                    '--border-color': '#E8E0D8'
+                },
+                gold: {
+                    '--bg-primary': '#FCFBF5',
+                    '--bg-secondary': '#F6F1E3',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#F3E5AB',
+                    '--accent-rose': '#D4AF37',
+                    '--accent-dark': '#8B6B21',
+                    '--text-main': '#2B261F',
+                    '--text-muted': '#6E675A',
+                    '--border-color': '#EAE2CD'
+                },
+                purple: {
+                    '--bg-primary': '#FAF8FC',
+                    '--bg-secondary': '#F0EBF7',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#DDD0F7',
+                    '--accent-rose': '#A88BEB',
+                    '--accent-dark': '#5D3A9B',
+                    '--text-main': '#262033',
+                    '--text-muted': '#625970',
+                    '--border-color': '#E2DAEB'
+                },
+                blue: {
+                    '--bg-primary': '#F7FAFC',
+                    '--bg-secondary': '#EBF2F8',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#C4DDFF',
+                    '--accent-rose': '#769FCD',
+                    '--accent-dark': '#2B4C7E',
+                    '--text-main': '#1D2A3A',
+                    '--text-muted': '#53657B',
+                    '--border-color': '#D6E2F0'
+                },
+                sage: {
+                    '--bg-primary': '#F8F9F8',
+                    '--bg-secondary': '#ECECEC',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#C8D6AF',
+                    '--accent-rose': '#9BB0A5',
+                    '--accent-dark': '#3B5249',
+                    '--text-main': '#212925',
+                    '--text-muted': '#59635E',
+                    '--border-color': '#D8E0DC'
+                },
+                emerald: {
+                    '--bg-primary': '#F3F9F6',
+                    '--bg-secondary': '#DFEFE6',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#A2D5C6',
+                    '--accent-rose': '#2E8B57',
+                    '--accent-dark': '#1C523B',
+                    '--text-main': '#172B23',
+                    '--text-muted': '#4B6358',
+                    '--border-color': '#C4DDC1'
+                },
+                red: {
+                    '--bg-primary': '#FCF7F7',
+                    '--bg-secondary': '#F9EBEB',
+                    '--bg-card': '#FFFFFF',
+                    '--accent-blush': '#F5C6C6',
+                    '--accent-rose': '#C85A5A',
+                    '--accent-dark': '#7A2020',
+                    '--text-main': '#301818',
+                    '--text-muted': '#6E5252',
+                    '--border-color': '#EAD4D4'
+                },
+                dark: {
+                    '--bg-primary': '#141212',
+                    '--bg-secondary': '#201D1D',
+                    '--bg-card': '#2A2626',
+                    '--accent-blush': '#4A3B3C',
+                    '--accent-rose': '#E8C5C8',
+                    '--accent-dark': '#F4EBE1',
+                    '--text-main': '#FAF7F2',
+                    '--text-muted': '#B5AAA7',
+                    '--border-color': '#3B3535'
+                }
+            };
+
+            const selectedTheme = themes[theme];
+            for (let variable in selectedTheme) {
+                root.style.setProperty(variable, selectedTheme[variable]);
+            }
+        }
+
+        // Direct Email Fallback
+        document.getElementById('direct-email-form').addEventListener('submit', function(e) {
+            const formAction = this.getAttribute('action');
+            if (formAction.includes('your-form-id')) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                window.location.href = `mailto:sadia.imtiaz@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message)}`;
+            }
+        });
+    </script>
+</body>
+</html>

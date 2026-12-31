@@ -1,0 +1,4104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeFlow - Personal Life Tracker</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+:root{
+    --primary:#9b4d7c;
+    --primary-light:#f4ddeb;
+    --secondary:#8067a8;
+    --green:#63a982;
+    --orange:#e39a55;
+    --red:#d86d7b;
+    --blue:#6295c7;
+    --dark:#302938;
+    --text:#554e59;
+    --muted:#99919c;
+    --bg:#f7f4f8;
+    --white:#ffffff;
+    --border:#eee5ed;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:245px;
+    height:100vh;
+    background:white;
+    border-right:1px solid var(--border);
+    padding:25px 15px;
+    overflow-y:auto;
+    z-index:1000;
+}
+
+.logo{
+    padding:0 12px 25px;
+    font-size:24px;
+    font-weight:bold;
+    color:var(--primary);
+}
+
+.logo span{
+    color:var(--secondary);
+}
+
+.profile{
+    background:linear-gradient(135deg,#f7e4ef,#eee5f7);
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--primary);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.profile small{
+    color:var(--muted);
+}
+
+.nav-title{
+    font-size:11px;
+    text-transform:uppercase;
+    color:#aaa;
+    padding:10px 12px;
+    margin-top:5px;
+}
+
+.nav-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 13px;
+    margin:3px 0;
+    border-radius:10px;
+    cursor:pointer;
+    color:#6d6570;
+    transition:.2s;
+    font-size:14px;
+}
+
+.nav-item:hover{
+    background:#faf0f6;
+    color:var(--primary);
+}
+
+.nav-item.active{
+    background:var(--primary-light);
+    color:var(--primary);
+    font-weight:bold;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:245px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:75px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    position:sticky;
+    top:0;
+    z-index:500;
+}
+
+.topbar h2{
+    color:var(--dark);
+    font-size:21px;
+}
+
+.date{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.menu-btn{
+    display:none;
+    border:none;
+    background:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.content{
+    padding:30px;
+}
+
+.screen{
+    display:none;
+}
+
+.screen.active{
+    display:block;
+}
+
+/* COMMON */
+
+.welcome{
+    background:linear-gradient(135deg,#a65380,#8067a8);
+    color:white;
+    border-radius:20px;
+    padding:28px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    overflow:hidden;
+}
+
+.welcome h1{
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.welcome p{
+    opacity:.85;
+}
+
+.welcome-icon{
+    font-size:75px;
+}
+
+.grid{
+    display:grid;
+    gap:18px;
+}
+
+.grid-4{
+    grid-template-columns:repeat(4,1fr);
+}
+
+.grid-3{
+    grid-template-columns:repeat(3,1fr);
+}
+
+.grid-2{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 3px 15px rgba(50,30,50,.04);
+}
+
+.card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.card-title h3{
+    color:var(--dark);
+    font-size:16px;
+}
+
+.card-title span{
+    font-size:20px;
+}
+
+.stat-card{
+    padding:18px;
+}
+
+.stat-icon{
+    width:43px;
+    height:43px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.pink{background:#f8e3ef;}
+.green{background:#e2f3e8;}
+.blue{background:#e3eff9;}
+.orange{background:#fff0dd;}
+.purple{background:#ece5f6;}
+.red{background:#f9e2e5;}
+
+.stat-card h2{
+    color:var(--dark);
+    margin-bottom:4px;
+}
+
+.stat-card p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+.progress{
+    height:9px;
+    background:#eee;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0 8px;
+}
+
+.progress-bar{
+    height:100%;
+    border-radius:20px;
+    transition:.4s;
+}
+
+.pink-bar{background:var(--primary);}
+.green-bar{background:var(--green);}
+.blue-bar{background:var(--blue);}
+.orange-bar{background:var(--orange);}
+.purple-bar{background:var(--secondary);}
+
+.btn{
+    border:none;
+    border-radius:9px;
+    padding:10px 15px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#813c66;
+}
+
+.btn-light{
+    background:#f5edf3;
+    color:var(--primary);
+}
+
+.btn-danger{
+    background:#fae1e3;
+    color:#a33e4b;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1px solid #e2d9e0;
+    border-radius:9px;
+    outline:none;
+    background:white;
+    color:var(--text);
+    margin-bottom:10px;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:var(--primary);
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.section-heading{
+    margin-bottom:20px;
+}
+
+.section-heading h1{
+    color:var(--dark);
+    margin-bottom:5px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* TASKS */
+
+.task-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    background:#faf8fa;
+    border-radius:10px;
+    margin-bottom:9px;
+}
+
+.task-check{
+    width:19px;
+    height:19px;
+    margin:0;
+    cursor:pointer;
+}
+
+.task-info{
+    flex:1;
+}
+
+.task-info strong{
+    display:block;
+    font-size:14px;
+}
+
+.task-info small{
+    color:#aaa;
+}
+
+.done{
+    text-decoration:line-through;
+    color:#aaa;
+}
+
+.priority{
+    padding:4px 8px;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.high{background:#f9dfe2;color:#a74351;}
+.medium{background:#fff0d4;color:#9b6b19;}
+.low{background:#e0f1e5;color:#4b875d;}
+
+.action-btn{
+    border:none;
+    background:none;
+    cursor:pointer;
+    padding:4px;
+    font-size:15px;
+}
+
+/* WATER */
+
+.water-glasses{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:20px 0;
+}
+
+.glass{
+    width:48px;
+    height:58px;
+    border:2px solid #9dc6e7;
+    border-radius:8px 8px 13px 13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:22px;
+    color:#aaa;
+    background:white;
+}
+
+.glass.filled{
+    background:#cfe6f8;
+    color:#4082b8;
+}
+
+/* MOOD */
+
+.moods{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.mood{
+    flex:1;
+    border:2px solid transparent;
+    background:#faf8fa;
+    padding:15px 5px;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+    font-size:26px;
+}
+
+.mood span{
+    display:block;
+    font-size:11px;
+    margin-top:6px;
+}
+
+.mood.selected{
+    border-color:var(--primary);
+    background:var(--primary-light);
+}
+
+/* HABIT */
+
+.habit-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:13px;
+    border-bottom:1px solid #f0ebef;
+}
+
+.habit-row:last-child{
+    border-bottom:none;
+}
+
+.habit-check{
+    width:20px;
+    height:20px;
+}
+
+/* TABLE */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+}
+
+th{
+    color:#888;
+    background:#faf7f9;
+}
+
+/* CALENDAR */
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:7px;
+}
+
+.calendar-day{
+    min-height:70px;
+    padding:8px;
+    border:1px solid #eee;
+    border-radius:8px;
+    background:#fff;
+    font-size:12px;
+}
+
+.calendar-day.today{
+    background:var(--primary-light);
+    border-color:#e3b6d0;
+    font-weight:bold;
+}
+
+.calendar-header{
+    font-weight:bold;
+    color:#888;
+    text-align:center;
+}
+
+/* TIMER */
+
+.timer{
+    text-align:center;
+    padding:25px;
+}
+
+.timer-display{
+    font-size:65px;
+    font-weight:bold;
+    color:var(--primary);
+    margin:20px 0;
+}
+
+.timer-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+/* CHART */
+
+.chart{
+    height:210px;
+    display:flex;
+    align-items:end;
+    gap:12px;
+    padding-top:20px;
+}
+
+.bar-container{
+    flex:1;
+    height:100%;
+    display:flex;
+    align-items:end;
+    justify-content:center;
+    position:relative;
+}
+
+.bar{
+    width:70%;
+    background:linear-gradient(to top,var(--primary),#d891b5);
+    border-radius:7px 7px 0 0;
+    min-height:5px;
+}
+
+.bar-label{
+    position:absolute;
+    bottom:-22px;
+    font-size:11px;
+    color:#888;
+}
+
+/* EXPENSE */
+
+.expense-total{
+    font-size:32px;
+    font-weight:bold;
+    color:var(--dark);
+}
+
+.expense-item{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+
+/* GOALS */
+
+.goal{
+    margin-bottom:18px;
+}
+
+.goal-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:7px;
+    font-size:13px;
+}
+
+/* NOTES */
+
+.note{
+    background:#fff9d9;
+    padding:17px;
+    border-radius:10px;
+    min-height:130px;
+    position:relative;
+}
+
+.note h4{
+    margin-bottom:8px;
+    color:#665c37;
+}
+
+.note p{
+    font-size:13px;
+    color:#766e50;
+    line-height:1.5;
+}
+
+.note button{
+    position:absolute;
+    top:8px;
+    right:8px;
+}
+
+/* SHOPPING */
+
+.shop-item{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:12px;
+    background:#faf8fa;
+    border-radius:9px;
+    margin-bottom:8px;
+}
+
+.shop-item input{
+    width:18px;
+    margin:0;
+}
+
+.shop-item span{
+    flex:1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+    .grid-4{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid-3{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.3s;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4{
+        grid-template-columns:1fr;
+    }
+
+    .content{
+        padding:20px;
+    }
+
+    .welcome-icon{
+        display:none;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:500px){
+
+    .topbar{
+        padding:0 15px;
+    }
+
+    .welcome{
+        padding:20px;
+    }
+
+    .welcome h1{
+        font-size:22px;
+    }
+
+    .moods{
+        flex-wrap:wrap;
+    }
+
+    .mood{
+        min-width:28%;
+    }
+
+    .calendar-day{
+        min-height:50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        Life<span>Flow</span> 🌸
+    </div>
+
+    <div class="profile">
+        <div class="avatar">S</div>
+        <div>
+            <strong>Sadia</strong>
+            <small>Personal Space</small>
+        </div>
+    </div>
+
+    <div class="nav-title">Overview</div>
+
+    <div class="nav-item active" onclick="showScreen('dashboard',this)">
+        🏠 Dashboard
+    </div>
+
+    <div class="nav-item" onclick="showScreen('tasks',this)">
+        ✅ Tasks
+    </div>
+
+    <div class="nav-title">Health & Wellness</div>
+
+    <div class="nav-item" onclick="showScreen('water',this)">
+        💧 Water
+    </div>
+
+    <div class="nav-item" onclick="showScreen('walking',this)">
+        🚶 Walking
+    </div>
+
+    <div class="nav-item" onclick="showScreen('exercise',this)">
+        🏋️ Exercise
+    </div>
+
+    <div class="nav-item" onclick="showScreen('mood',this)">
+        😊 Mood
+    </div>
+
+    <div class="nav-item" onclick="showScreen('sleep',this)">
+        😴 Sleep
+    </div>
+
+    <div class="nav-title">Productivity</div>
+
+    <div class="nav-item" onclick="showScreen('study',this)">
+        📚 Study
+    </div>
+
+    <div class="nav-item" onclick="showScreen('timetable',this)">
+        🗓️ Timetable
+    </div>
+
+    <div class="nav-item" onclick="showScreen('focus',this)">
+        ⏱️ Focus Timer
+    </div>
+
+    <div class="nav-item" onclick="showScreen('goals',this)">
+        🎯 Goals
+    </div>
+
+    <div class="nav-title">Personal</div>
+
+    <div class="nav-item" onclick="showScreen('calendar',this)">
+        📅 Calendar
+    </div>
+
+    <div class="nav-item" onclick="showScreen('notes',this)">
+        📝 Notes
+    </div>
+
+    <div class="nav-item" onclick="showScreen('shopping',this)">
+        🛒 Shopping
+    </div>
+
+    <div class="nav-item" onclick="showScreen('expenses',this)">
+        💰 Expenses
+    </div>
+
+    <div class="nav-item" onclick="showScreen('analytics',this)">
+        📊 Analytics
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div style="display:flex;align-items:center;gap:15px;">
+
+            <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="date" id="currentDate"></div>
+            </div>
+
+        </div>
+
+        <div>
+            🌤️ Have a productive day!
+        </div>
+
+    </header>
+
+
+    <div class="content">
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="screen active" id="dashboard">
+
+    <div class="welcome">
+
+        <div>
+            <h1>Good Evening, Sadia! 👋</h1>
+            <p>Let's make today productive and balanced.</p>
+        </div>
+
+        <div class="welcome-icon">🌸</div>
+
+    </div>
+
+
+    <div class="grid grid-4">
+
+        <div class="card stat-card">
+
+            <div class="stat-icon pink">✅</div>
+
+            <h2 id="dashTasks">0</h2>
+
+            <p>Tasks Completed</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon blue">💧</div>
+
+            <h2 id="dashWater">0/8</h2>
+
+            <p>Water Intake</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon green">🚶</div>
+
+            <h2 id="dashSteps">0</h2>
+
+            <p>Steps Today</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon purple">📚</div>
+
+            <h2 id="dashStudy">0h</h2>
+
+            <p>Study Time</p>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Today's Tasks</h3>
+                <span>✅</span>
+            </div>
+
+            <div id="dashboardTasks"></div>
+
+            <button class="btn btn-light"
+                    onclick="openScreen('tasks')">
+                View All Tasks
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Daily Wellness</h3>
+                <span>🌿</span>
+            </div>
+
+            <p style="font-size:13px;">Water</p>
+
+            <div class="progress">
+                <div class="progress-bar blue-bar"
+                     id="dashWaterBar"
+                     style="width:0%">
+                </div>
+            </div>
+
+
+            <p style="font-size:13px;margin-top:15px;">
+                Walking
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar green-bar"
+                     id="dashWalkBar"
+                     style="width:0%">
+                </div>
+            </div>
+
+
+            <p style="font-size:13px;margin-top:15px;">
+                Daily Tasks
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar pink-bar"
+                     id="dashTaskBar"
+                     style="width:0%">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid grid-3">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Today's Mood</h3>
+                <span>😊</span>
+            </div>
+
+            <div id="dashMood"
+                 style="font-size:50px;text-align:center;padding:15px;">
+                😐
+            </div>
+
+            <p style="text-align:center;color:#999;">
+                How are you feeling?
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Sleep</h3>
+                <span>😴</span>
+            </div>
+
+            <div style="text-align:center;">
+                <div style="font-size:32px;font-weight:bold;">
+                    <span id="dashSleep">0</span>h
+                </div>
+
+                <p style="color:#999;font-size:12px;">
+                    Goal: 8 hours
+                </p>
+
+                <div class="progress">
+                    <div class="progress-bar purple-bar"
+                         id="dashSleepBar"
+                         style="width:0%">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Quick Actions</h3>
+                <span>⚡</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+
+                <button class="btn btn-light"
+                        onclick="openScreen('tasks')">
+                    + Task
+                </button>
+
+                <button class="btn btn-light"
+                        onclick="openScreen('water')">
+                    + Water
+                </button>
+
+                <button class="btn btn-light"
+                        onclick="openScreen('notes')">
+                    + Note
+                </button>
+
+                <button class="btn btn-light"
+                        onclick="openScreen('expenses')">
+                    + Expense
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TASKS ================= -->
+
+<section class="screen" id="tasks">
+
+    <div class="section-heading">
+        <h1>My Tasks</h1>
+        <p>Manage your daily tasks and stay organized.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Add New Task</h3>
+                <span>✏️</span>
+            </div>
+
+            <input id="taskInput"
+                   placeholder="What do you need to do?">
+
+            <select id="taskPriority">
+
+                <option value="High">High Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="Low">Low Priority</option>
+
+            </select>
+
+            <input type="time" id="taskTime">
+
+            <button class="btn btn-primary"
+                    onclick="addTask()">
+                Add Task
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Task Summary</h3>
+                <span>📋</span>
+            </div>
+
+            <div class="grid grid-3">
+
+                <div>
+                    <strong id="totalTasks">0</strong>
+                    <small style="display:block;color:#999;">
+                        Total
+                    </small>
+                </div>
+
+                <div>
+                    <strong id="completedTasks">0</strong>
+                    <small style="display:block;color:#999;">
+                        Done
+                    </small>
+                </div>
+
+                <div>
+                    <strong id="pendingTasks">0</strong>
+                    <small style="display:block;color:#999;">
+                        Pending
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Today's Task List</h3>
+
+            <button class="btn btn-light"
+                    onclick="clearCompletedTasks()">
+                Clear Completed
+            </button>
+        </div>
+
+        <div id="taskList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WATER ================= -->
+
+<section class="screen" id="water">
+
+    <div class="section-heading">
+        <h1>💧 Water Tracker</h1>
+        <p>Stay hydrated throughout your day.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Today's Hydration</h3>
+                <span>💧</span>
+            </div>
+
+            <div style="text-align:center;">
+
+                <div style="font-size:45px;font-weight:bold;color:#6295c7;">
+                    <span id="waterCount">0</span>
+                    <small style="font-size:18px;">/ 8</small>
+                </div>
+
+                <p style="color:#999;">
+                    Glasses of water
+                </p>
+
+            </div>
+
+
+            <div class="water-glasses" id="waterGlasses"></div>
+
+
+            <div class="progress">
+                <div class="progress-bar blue-bar"
+                     id="waterProgress"
+                     style="width:0%">
+                </div>
+            </div>
+
+            <p style="font-size:12px;color:#999;text-align:center;">
+                Click a glass to update your intake.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Hydration Tips</h3>
+                <span>🌊</span>
+            </div>
+
+            <div class="habit-row">
+                <span>Drink water after waking up</span>
+                💧
+            </div>
+
+            <div class="habit-row">
+                <span>Drink before meals</span>
+                🥤
+            </div>
+
+            <div class="habit-row">
+                <span>Keep a water bottle nearby</span>
+                🚰
+            </div>
+
+            <div class="habit-row">
+                <span>Drink after exercise</span>
+                🏃
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= WALKING ================= -->
+
+<section class="screen" id="walking">
+
+    <div class="section-heading">
+        <h1>🚶 Walking Tracker</h1>
+        <p>Track your daily movement and walking goals.</p>
+    </div>
+
+
+    <div class="grid grid-3">
+
+        <div class="card stat-card">
+
+            <div class="stat-icon green">👟</div>
+
+            <h2 id="stepDisplay">0</h2>
+
+            <p>Steps Today</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon blue">📍</div>
+
+            <h2 id="distanceDisplay">0 km</h2>
+
+            <p>Estimated Distance</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon orange">🔥</div>
+
+            <h2 id="calorieDisplay">0</h2>
+
+            <p>Estimated Calories</p>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Step Goal</h3>
+                <span>🎯</span>
+            </div>
+
+            <input type="number"
+                   id="stepsInput"
+                   placeholder="Enter today's steps">
+
+            <button class="btn btn-primary"
+                    onclick="saveSteps()">
+                Update Steps
+            </button>
+
+            <div class="progress" style="margin-top:20px;">
+                <div class="progress-bar green-bar"
+                     id="stepProgress"
+                     style="width:0%">
+                </div>
+            </div>
+
+            <p style="font-size:12px;color:#999;">
+                Goal: 10,000 steps
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Walking Tips</h3>
+                <span>🌿</span>
+            </div>
+
+            <p style="line-height:2;font-size:14px;">
+                🚶 Take short walking breaks<br>
+                🌳 Walk outside when possible<br>
+                👟 Wear comfortable shoes<br>
+                💧 Stay hydrated<br>
+                🎧 Listen to something relaxing
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXERCISE ================= -->
+
+<section class="screen" id="exercise">
+
+    <div class="section-heading">
+        <h1>🏋️ Exercise Tracker</h1>
+        <p>Track workouts and build a healthy routine.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Add Workout</h3>
+                <span>💪</span>
+            </div>
+
+            <select id="exerciseType">
+
+                <option>Walking</option>
+                <option>Running</option>
+                <option>Cycling</option>
+                <option>Yoga</option>
+                <option>Gym Workout</option>
+                <option>Home Workout</option>
+                <option>Stretching</option>
+
+            </select>
+
+            <input type="number"
+                   id="exerciseDuration"
+                   placeholder="Duration in minutes">
+
+            <button class="btn btn-primary"
+                    onclick="addExercise()">
+                Save Workout
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Today's Exercise</h3>
+                <span>🔥</span>
+            </div>
+
+            <div style="font-size:35px;font-weight:bold;">
+                <span id="exerciseMinutes">0</span>
+                <small style="font-size:15px;">minutes</small>
+            </div>
+
+            <p style="color:#999;">
+                Keep moving every day!
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Workout History</h3>
+        </div>
+
+        <div id="exerciseList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MOOD ================= -->
+
+<section class="screen" id="mood">
+
+    <div class="section-heading">
+        <h1>😊 Mood Tracker</h1>
+        <p>Take a moment to check in with yourself.</p>
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>How are you feeling today?</h3>
+            <span>💭</span>
+        </div>
+
+        <div class="moods">
+
+            <div class="mood" onclick="setMood('😊',this)">
+                😊
+                <span>Happy</span>
+            </div>
+
+            <div class="mood" onclick="setMood('😌',this)">
+                😌
+                <span>Calm</span>
+            </div>
+
+            <div class="mood" onclick="setMood('😐',this)">
+                😐
+                <span>Normal</span>
+            </div>
+
+            <div class="mood" onclick="setMood('😔',this)">
+                😔
+                <span>Sad</span>
+            </div>
+
+            <div class="mood" onclick="setMood('😫',this)">
+                😫
+                <span>Stressed</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Mood Journal</h3>
+        </div>
+
+        <textarea id="moodNote"
+                  placeholder="Write a few words about your day..."></textarea>
+
+        <button class="btn btn-primary"
+                onclick="saveMoodNote()">
+            Save Journal
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SLEEP ================= -->
+
+<section class="screen" id="sleep">
+
+    <div class="section-heading">
+        <h1>😴 Sleep Tracker</h1>
+        <p>Track your sleep and maintain a healthy routine.</p>
+    </div>
+
+
+    <div class="grid grid-3">
+
+        <div class="card stat-card">
+
+            <div class="stat-icon purple">🌙</div>
+
+            <h2><span id="sleepDisplay">0</span>h</h2>
+
+            <p>Last Night</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon blue">🎯</div>
+
+            <h2>8h</h2>
+
+            <p>Sleep Goal</p>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-icon green">🌿</div>
+
+            <h2 id="sleepQualityDisplay">Good</h2>
+
+            <p>Sleep Quality</p>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Update Sleep</h3>
+            <span>🌙</span>
+        </div>
+
+        <div class="form-row">
+
+            <div>
+                <label>Hours Slept</label>
+                <input type="number"
+                       id="sleepInput"
+                       min="0"
+                       max="24"
+                       step=".5"
+                       placeholder="e.g. 7.5">
+            </div>
+
+            <div>
+                <label>Quality</label>
+
+                <select id="sleepQuality">
+
+                    <option>Excellent</option>
+                    <option selected>Good</option>
+                    <option>Average</option>
+                    <option>Poor</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary"
+                onclick="saveSleep()">
+            Save Sleep
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STUDY ================= -->
+
+<section class="screen" id="study">
+
+    <div class="section-heading">
+        <h1>📚 Study Planner</h1>
+        <p>Manage your study time and academic goals.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Add Study Session</h3>
+                <span>📖</span>
+            </div>
+
+            <select id="studySubject">
+
+                <option>Data Structures</option>
+                <option>DBMS</option>
+                <option>Software Engineering</option>
+                <option>HCI</option>
+                <option>COAL</option>
+                <option>Java Programming</option>
+                <option>Other</option>
+
+            </select>
+
+            <input type="number"
+                   id="studyHours"
+                   step=".5"
+                   placeholder="Study hours">
+
+            <button class="btn btn-primary"
+                    onclick="addStudy()">
+                Save Study Session
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Today's Study Time</h3>
+                <span>⏱️</span>
+            </div>
+
+            <div style="font-size:40px;font-weight:bold;color:var(--secondary);">
+                <span id="studyHoursDisplay">0</span>h
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar purple-bar"
+                     id="studyProgress"
+                     style="width:0%">
+                </div>
+            </div>
+
+            <p style="font-size:12px;color:#999;">
+                Daily goal: 4 hours
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Study Sessions</h3>
+        </div>
+
+        <div id="studyList"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TIMETABLE ================= -->
+
+<section class="screen" id="timetable">
+
+    <div class="section-heading">
+        <h1>🗓️ Weekly Timetable</h1>
+        <p>Organize your classes and important activities.</p>
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>My Weekly Schedule</h3>
+            <button class="btn btn-primary"
+                    onclick="addSchedule()">
+                + Add Class
+            </button>
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                </thead>
+
+                <tbody id="scheduleTable">
+
+                    <tr>
+                        <td>9:00 AM</td>
+                        <td>DBMS</td>
+                        <td>Data Structures</td>
+                        <td>SE</td>
+                        <td>HCI</td>
+                        <td>Java</td>
+                    </tr>
+
+                    <tr>
+                        <td>10:00 AM</td>
+                        <td>HCI</td>
+                        <td>COAL</td>
+                        <td>DBMS</td>
+                        <td>SE</td>
+                        <td>Free</td>
+                    </tr>
+
+                    <tr>
+                        <td>11:00 AM</td>
+                        <td>Free</td>
+                        <td>Java</td>
+                        <td>Data Structures</td>
+                        <td>COAL</td>
+                        <td>Project</td>
+                    </tr>
+
+                    <tr>
+                        <td>12:00 PM</td>
+                        <td>Project</td>
+                        <td>Free</td>
+                        <td>HCI</td>
+                        <td>DBMS</td>
+                        <td>Free</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOCUS ================= -->
+
+<section class="screen" id="focus">
+
+    <div class="section-heading">
+        <h1>⏱️ Focus Timer</h1>
+        <p>Use focused sessions to improve productivity.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card timer">
+
+            <h3>Focus Session</h3>
+
+            <div class="timer-display"
+                 id="timerDisplay">
+                25:00
+            </div>
+
+            <div class="timer-buttons">
+
+                <button class="btn btn-primary"
+                        onclick="startTimer()">
+                    ▶ Start
+                </button>
+
+                <button class="btn btn-light"
+                        onclick="pauseTimer()">
+                    ⏸ Pause
+                </button>
+
+                <button class="btn btn-danger"
+                        onclick="resetTimer()">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Focus Tips</h3>
+                <span>🧠</span>
+            </div>
+
+            <p style="line-height:2;font-size:14px;">
+                📵 Remove distractions<br>
+                🎯 Choose one task<br>
+                💧 Keep water nearby<br>
+                📝 Take short notes<br>
+                ☕ Take breaks between sessions
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GOALS ================= -->
+
+<section class="screen" id="goals">
+
+    <div class="section-heading">
+        <h1>🎯 Goals</h1>
+        <p>Set goals and track your progress.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Create Goal</h3>
+                <span>🚀</span>
+            </div>
+
+            <input id="goalInput"
+                   placeholder="Enter your goal">
+
+            <input type="number"
+                   id="goalProgress"
+                   min="0"
+                   max="100"
+                   placeholder="Progress %">
+
+            <button class="btn btn-primary"
+                    onclick="addGoal()">
+                Add Goal
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>My Goals</h3>
+                <span>⭐</span>
+            </div>
+
+            <div id="goalList"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CALENDAR ================= -->
+
+<section class="screen" id="calendar">
+
+    <div class="section-heading">
+        <h1>📅 Calendar</h1>
+        <p>View your monthly schedule.</p>
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <button class="btn btn-light"
+                    onclick="changeMonth(-1)">
+                ←
+            </button>
+
+            <h3 id="calendarMonth"></h3>
+
+            <button class="btn btn-light"
+                    onclick="changeMonth(1)">
+                →
+            </button>
+
+        </div>
+
+
+        <div class="calendar">
+
+            <div class="calendar-header">Sun</div>
+            <div class="calendar-header">Mon</div>
+            <div class="calendar-header">Tue</div>
+            <div class="calendar-header">Wed</div>
+            <div class="calendar-header">Thu</div>
+            <div class="calendar-header">Fri</div>
+            <div class="calendar-header">Sat</div>
+
+        </div>
+
+
+        <div class="calendar"
+             id="calendarDays"
+             style="margin-top:7px;">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NOTES ================= -->
+
+<section class="screen" id="notes">
+
+    <div class="section-heading">
+        <h1>📝 Notes</h1>
+        <p>Save ideas, reminders and important notes.</p>
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Create New Note</h3>
+            <span>✏️</span>
+        </div>
+
+        <input id="noteTitle"
+               placeholder="Note title">
+
+        <textarea id="noteText"
+                  placeholder="Write your note here..."></textarea>
+
+        <button class="btn btn-primary"
+                onclick="addNote()">
+            Save Note
+        </button>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid grid-3"
+         id="notesList">
+    </div>
+
+</section>
+
+
+<!-- ================= SHOPPING ================= -->
+
+<section class="screen" id="shopping">
+
+    <div class="section-heading">
+        <h1>🛒 Shopping List</h1>
+        <p>Keep your shopping organized.</p>
+    </div>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Add Shopping Item</h3>
+                <span>🛍️</span>
+            </div>
+
+            <input id="shoppingInput"
+                   placeholder="e.g. Notebook">
+
+            <button class="btn btn-primary"
+                    onclick="addShopping()">
+                Add Item
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Shopping List</h3>
+                <span>📋</span>
+            </div>
+
+            <div id="shoppingList"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= EXPENSES ================= -->
+
+<section class="screen" id="expenses">
+
+    <div class="section-heading">
+        <h1>💰 Expense Tracker</h1>
+        <p>Track your daily spending.</p>
+    </div>
+
+
+    <div class="grid grid-3">
+
+        <div class="card stat-card">
+
+            <div class="stat-icon orange">💰</div>
+
+            <h2>Rs. <span id="expenseTotal">0</span></h2>
+
+            <p>Total Expenses</p>
+
+        </div>
+
+        <div class="card stat-card">
+
+            <div class="stat-icon green">🍔</div>
+
+            <h2 id="expenseCount">0</h2>
+
+            <p>Transactions</p>
+
+        </div>
+
+        <div class="card stat-card">
+
+            <div class="stat-icon blue">📊</div>
+
+            <h2>Daily</h2>
+
+            <p>Expense Tracking</p>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Add Expense</h3>
+                <span>➕</span>
+            </div>
+
+            <input id="expenseName"
+                   placeholder="Expense name">
+
+            <input type="number"
+                   id="expenseAmount"
+                   placeholder="Amount in Rs.">
+
+            <select id="expenseCategory">
+
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Education</option>
+                <option>Shopping</option>
+                <option>Entertainment</option>
+                <option>Other</option>
+
+            </select>
+
+            <button class="btn btn-primary"
+                    onclick="addExpense()">
+                Add Expense
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Recent Expenses</h3>
+            </div>
+
+            <div id="expenseList"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ANALYTICS ================= -->
+
+<section class="screen" id="analytics">
+
+    <div class="section-heading">
+        <h1>📊 Analytics</h1>
+        <p>See an overview of your productivity.</p>
+    </div>
+
+
+    <div class="grid grid-4">
+
+        <div class="card stat-card">
+            <div class="stat-icon pink">✅</div>
+            <h2 id="analyticsTasks">0</h2>
+            <p>Completed Tasks</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon blue">💧</div>
+            <h2 id="analyticsWater">0</h2>
+            <p>Water Glasses</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon green">🚶</div>
+            <h2 id="analyticsSteps">0</h2>
+            <p>Steps</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon purple">📚</div>
+            <h2 id="analyticsStudy">0h</h2>
+            <p>Study Hours</p>
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="card">
+
+        <div class="card-title">
+            <h3>Weekly Productivity</h3>
+            <span>📈</span>
+        </div>
+
+        <div class="chart">
+
+            <div class="bar-container">
+                <div class="bar" style="height:55%"></div>
+                <span class="bar-label">Mon</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar" style="height:75%"></div>
+                <span class="bar-label">Tue</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar" style="height:45%"></div>
+                <span class="bar-label">Wed</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar" style="height:85%"></div>
+                <span class="bar-label">Thu</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar" style="height:65%"></div>
+                <span class="bar-label">Fri</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar" style="height:40%"></div>
+                <span class="bar-label">Sat</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar" style="height:70%"></div>
+                <span class="bar-label">Sun</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid grid-2">
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Productivity Tips</h3>
+                <span>💡</span>
+            </div>
+
+            <p style="line-height:2;font-size:14px;">
+                🎯 Set clear daily goals<br>
+                📚 Study in focused sessions<br>
+                💧 Stay hydrated<br>
+                🚶 Take movement breaks<br>
+                😴 Maintain healthy sleep<br>
+                📝 Review your day
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+                <h3>Daily Balance</h3>
+                <span>⚖️</span>
+            </div>
+
+            <p style="color:#888;font-size:13px;margin-bottom:10px;">
+                Your personal life tracker combines productivity,
+                health and daily organization in one place.
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar pink-bar"
+                     id="balanceProgress"
+                     style="width:50%">
+                </div>
+            </div>
+
+            <small style="color:#999;">
+                Overall daily progress
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    </div>
+
+</main>
+
+
+<script>
+
+/* ================= DATA ================= */
+
+let tasks =
+JSON.parse(localStorage.getItem("lifeflow_tasks")) || [];
+
+let water =
+parseInt(localStorage.getItem("lifeflow_water")) || 0;
+
+let steps =
+parseInt(localStorage.getItem("lifeflow_steps")) || 0;
+
+let exercises =
+JSON.parse(localStorage.getItem("lifeflow_exercises")) || [];
+
+let studySessions =
+JSON.parse(localStorage.getItem("lifeflow_study")) || [];
+
+let goals =
+JSON.parse(localStorage.getItem("lifeflow_goals")) || [
+    {
+        name:"Learn Java",
+        progress:80
+    },
+    {
+        name:"Complete Portfolio",
+        progress:55
+    },
+    {
+        name:"Learn React",
+        progress:25
+    }
+];
+
+let notes =
+JSON.parse(localStorage.getItem("lifeflow_notes")) || [];
+
+let shopping =
+JSON.parse(localStorage.getItem("lifeflow_shopping")) || [];
+
+let expenses =
+JSON.parse(localStorage.getItem("lifeflow_expenses")) || [];
+
+let mood =
+localStorage.getItem("lifeflow_mood") || "😐";
+
+let sleep =
+parseFloat(localStorage.getItem("lifeflow_sleep")) || 0;
+
+
+/* ================= NAVIGATION ================= */
+
+const titles = {
+    dashboard:"Dashboard",
+    tasks:"My Tasks",
+    water:"Water Tracker",
+    walking:"Walking Tracker",
+    exercise:"Exercise Tracker",
+    mood:"Mood Tracker",
+    sleep:"Sleep Tracker",
+    study:"Study Planner",
+    timetable:"Weekly Timetable",
+    focus:"Focus Timer",
+    goals:"Goals",
+    calendar:"Calendar",
+    notes:"Notes",
+    shopping:"Shopping List",
+    expenses:"Expense Tracker",
+    analytics:"Analytics"
+};
+
+
+function showScreen(id,element){
+
+    document.querySelectorAll(".screen")
+    .forEach(function(screen){
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id)
+    .classList.add("active");
+
+
+    document.querySelectorAll(".nav-item")
+    .forEach(function(item){
+        item.classList.remove("active");
+    });
+
+
+    if(element){
+        element.classList.add("active");
+    }
+
+
+    document.getElementById("pageTitle")
+    .textContent = titles[id];
+
+
+    document.getElementById("sidebar")
+    .classList.remove("open");
+
+
+    refreshAll();
+
+}
+
+
+function openScreen(id){
+
+    const item =
+    document.querySelector(
+        `.nav-item[onclick*="'${id}'"]`
+    );
+
+    showScreen(id,item);
+
+}
+
+
+/* ================= SIDEBAR ================= */
+
+function toggleSidebar(){
+
+    document.getElementById("sidebar")
+    .classList.toggle("open");
+
+}
+
+
+/* ================= DATE ================= */
+
+function updateDate(){
+
+    const date = new Date();
+
+    document.getElementById("currentDate")
+    .textContent =
+    date.toLocaleDateString(
+        "en-US",
+        {
+            weekday:"long",
+            year:"numeric",
+            month:"long",
+            day:"numeric"
+        }
+    );
+
+}
+
+updateDate();
+
+
+/* ================= TASKS ================= */
+
+function saveTasks(){
+
+    localStorage.setItem(
+        "lifeflow_tasks",
+        JSON.stringify(tasks)
+    );
+
+}
+
+
+function addTask(){
+
+    const input =
+    document.getElementById("taskInput");
+
+    const text =
+    input.value.trim();
+
+    if(!text){
+
+        alert("Please enter a task.");
+
+        return;
+    }
+
+
+    const priority =
+    document.getElementById("taskPriority").value;
+
+    const time =
+    document.getElementById("taskTime").value;
+
+
+    tasks.push({
+
+        id:Date.now(),
+
+        text:text,
+
+        priority:priority,
+
+        time:time,
+
+        completed:false
+
+    });
+
+
+    saveTasks();
+
+    input.value="";
+
+    document.getElementById("taskTime").value="";
+
+    renderTasks();
+
+}
+
+
+function toggleTask(id){
+
+    const task =
+    tasks.find(function(t){
+        return t.id === id;
+    });
+
+    if(task){
+        task.completed =
+        !task.completed;
+    }
+
+    saveTasks();
+
+    renderTasks();
+
+}
+
+
+function deleteTask(id){
+
+    tasks =
+    tasks.filter(function(task){
+        return task.id !== id;
+    });
+
+    saveTasks();
+
+    renderTasks();
+
+}
+
+
+function editTask(id){
+
+    const task =
+    tasks.find(function(t){
+        return t.id === id;
+    });
+
+    if(!task) return;
+
+
+    const newText =
+    prompt(
+        "Edit your task:",
+        task.text
+    );
+
+
+    if(newText && newText.trim()){
+
+        task.text =
+        newText.trim();
+
+        saveTasks();
+
+        renderTasks();
+
+    }
+
+}
+
+
+function clearCompletedTasks(){
+
+    tasks =
+    tasks.filter(function(task){
+        return !task.completed;
+    });
+
+    saveTasks();
+
+    renderTasks();
+
+}
+
+
+function renderTasks(){
+
+    const list =
+    document.getElementById("taskList");
+
+    const dashboard =
+    document.getElementById("dashboardTasks");
+
+    list.innerHTML="";
+
+    dashboard.innerHTML="";
+
+
+    if(tasks.length === 0){
+
+        list.innerHTML =
+        `<p style="color:#aaa;text-align:center;padding:25px;">
+            No tasks added yet.
+        </p>`;
+
+        dashboard.innerHTML =
+        `<p style="color:#aaa;padding:10px;">
+            No tasks for today.
+        </p>`;
+
+    }
+
+
+    tasks.forEach(function(task){
+
+        const item =
+        document.createElement("div");
+
+        item.className="task-item";
+
+
+        item.innerHTML=`
+
+            <input
+                type="checkbox"
+                class="task-check"
+                ${task.completed ? "checked":""}
+                onclick="toggleTask(${task.id})"
+            >
+
+            <div class="task-info">
+
+                <strong class="${task.completed ? "done":""}">
+                    ${escapeHTML(task.text)}
+                </strong>
+
+                <small>
+                    ${task.time || "No time set"}
+                </small>
+
+            </div>
+
+            <span class="priority ${task.priority.toLowerCase()}">
+                ${task.priority}
+            </span>
+
+            <button class="action-btn"
+                    onclick="editTask(${task.id})">
+                ✏️
+            </button>
+
+            <button class="action-btn"
+                    onclick="deleteTask(${task.id})">
+                🗑️
+            </button>
+
+        `;
+
+
+        list.appendChild(item);
+
+
+        const dashItem =
+        item.cloneNode(true);
+
+        dashboard.appendChild(dashItem);
+
+    });
+
+
+    updateTaskStats();
+
+}
+
+
+function updateTaskStats(){
+
+    const total =
+    tasks.length;
+
+    const completed =
+    tasks.filter(function(task){
+        return task.completed;
+    }).length;
+
+    const pending =
+    total-completed;
+
+
+    document.getElementById("totalTasks")
+    .textContent=total;
+
+    document.getElementById("completedTasks")
+    .textContent=completed;
+
+    document.getElementById("pendingTasks")
+    .textContent=pending;
+
+
+    document.getElementById("dashTasks")
+    .textContent=completed;
+
+    document.getElementById("analyticsTasks")
+    .textContent=completed;
+
+
+    let taskPercent =
+    total === 0
+    ? 0
+    : Math.round((completed/total)*100);
+
+
+    document.getElementById("dashTaskBar")
+    .style.width=taskPercent+"%";
+
+}
+
+
+/* ================= WATER ================= */
+
+function saveWater(){
+
+    localStorage.setItem(
+        "lifeflow_water",
+        water
+    );
+
+}
+
+
+function renderWater(){
+
+    const container =
+    document.getElementById("waterGlasses");
+
+    container.innerHTML="";
+
+
+    for(let i=1;i<=8;i++){
+
+        const glass =
+        document.createElement("div");
+
+        glass.className =
+        "glass "+(i<=water ? "filled":"");
+
+        glass.textContent =
+        i<=water ? "💧":"○";
+
+        glass.onclick =
+        function(){
+
+            water =
+            i===water
+            ? i-1
+            : i;
+
+            saveWater();
+
+            renderWater();
+
+        };
+
+
+        container.appendChild(glass);
+
+    }
+
+
+    document.getElementById("waterCount")
+    .textContent=water;
+
+
+    document.getElementById("dashWater")
+    .textContent=water+"/8";
+
+
+    document.getElementById("analyticsWater")
+    .textContent=water;
+
+
+    const percent =
+    Math.min(water/8*100,100);
+
+
+    document.getElementById("waterProgress")
+    .style.width=percent+"%";
+
+    document.getElementById("dashWaterBar")
+    .style.width=percent+"%";
+
+}
+
+
+/* ================= WALKING ================= */
+
+function saveSteps(){
+
+    const input =
+    document.getElementById("stepsInput");
+
+    const value =
+    parseInt(input.value);
+
+
+    if(isNaN(value) || value<0){
+
+        alert("Please enter valid steps.");
+
+        return;
+    }
+
+
+    steps=value;
+
+    localStorage.setItem(
+        "lifeflow_steps",
+        steps
+    );
+
+
+    renderWalking();
+
+}
+
+
+function renderWalking(){
+
+    document.getElementById("stepDisplay")
+    .textContent=steps.toLocaleString();
+
+    document.getElementById("dashSteps")
+    .textContent=steps.toLocaleString();
+
+    document.getElementById("analyticsSteps")
+    .textContent=steps.toLocaleString();
+
+
+    const distance =
+    (steps*0.00075).toFixed(2);
+
+    const calories =
+    Math.round(steps*0.04);
+
+
+    document.getElementById("distanceDisplay")
+    .textContent=distance+" km";
+
+    document.getElementById("calorieDisplay")
+    .textContent=calories;
+
+
+    const percent =
+    Math.min(steps/10000*100,100);
+
+
+    document.getElementById("stepProgress")
+    .style.width=percent+"%";
+
+    document.getElementById("dashWalkBar")
+    .style.width=percent+"%";
+
+}
+
+
+/* ================= EXERCISE ================= */
+
+function saveExercises(){
+
+    localStorage.setItem(
+        "lifeflow_exercises",
+        JSON.stringify(exercises)
+    );
+
+}
+
+
+function addExercise(){
+
+    const type =
+    document.getElementById("exerciseType").value;
+
+    const duration =
+    parseInt(
+        document.getElementById("exerciseDuration").value
+    );
+
+
+    if(isNaN(duration) || duration<=0){
+
+        alert("Enter exercise duration.");
+
+        return;
+    }
+
+
+    exercises.push({
+
+        type:type,
+
+        duration:duration,
+
+        id:Date.now()
+
+    });
+
+
+    saveExercises();
+
+    document.getElementById("exerciseDuration")
+    .value="";
+
+    renderExercises();
+
+}
+
+
+function deleteExercise(id){
+
+    exercises =
+    exercises.filter(function(item){
+        return item.id!==id;
+    });
+
+    saveExercises();
+
+    renderExercises();
+
+}
+
+
+function renderExercises(){
+
+    const list =
+    document.getElementById("exerciseList");
+
+    list.innerHTML="";
+
+
+    let total=0;
+
+
+    exercises.forEach(function(item){
+
+        total+=item.duration;
+
+
+        const row =
+        document.createElement("div");
+
+        row.className="habit-row";
+
+
+        row.innerHTML=`
+
+            <span>
+                🏋️ <strong>${item.type}</strong>
+                <small style="color:#999;">
+                    ${item.duration} minutes
+                </small>
+            </span>
+
+            <button
+                class="action-btn"
+                onclick="deleteExercise(${item.id})">
+                🗑️
+            </button>
+
+        `;
+
+
+        list.appendChild(row);
+
+    });
+
+
+    if(exercises.length===0){
+
+        list.innerHTML =
+        `<p style="color:#aaa;">
+            No workouts added yet.
+        </p>`;
+
+    }
+
+
+    document.getElementById("exerciseMinutes")
+    .textContent=total;
+
+}
+
+
+/* ================= MOOD ================= */
+
+function setMood(value,element){
+
+    mood=value;
+
+    localStorage.setItem(
+        "lifeflow_mood",
+        mood
+    );
+
+
+    document.querySelectorAll(".mood")
+    .forEach(function(item){
+        item.classList.remove("selected");
+    });
+
+
+    element.classList.add("selected");
+
+
+    document.getElementById("dashMood")
+    .textContent=mood;
+
+}
+
+
+function saveMoodNote(){
+
+    const note =
+    document.getElementById("moodNote").value.trim();
+
+
+    if(!note){
+
+        alert("Write something first.");
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "lifeflow_mood_note",
+        note
+    );
+
+
+    alert("Mood journal saved!");
+
+}
+
+
+/* ================= SLEEP ================= */
+
+function saveSleep(){
+
+    const value =
+    parseFloat(
+        document.getElementById("sleepInput").value
+    );
+
+    const quality =
+    document.getElementById("sleepQuality").value;
+
+
+    if(isNaN(value) || value<0 || value>24){
+
+        alert("Enter valid sleep hours.");
+
+        return;
+    }
+
+
+    sleep=value;
+
+
+    localStorage.setItem(
+        "lifeflow_sleep",
+        sleep
+    );
+
+
+    localStorage.setItem(
+        "lifeflow_sleep_quality",
+        quality
+    );
+
+
+    renderSleep();
+
+}
+
+
+function renderSleep(){
+
+    document.getElementById("sleepDisplay")
+    .textContent=sleep;
+
+    document.getElementById("dashSleep")
+    .textContent=sleep;
+
+
+    const quality =
+    localStorage.getItem(
+        "lifeflow_sleep_quality"
+    ) || "Good";
+
+
+    document.getElementById("sleepQualityDisplay")
+    .textContent=quality;
+
+
+    const percent =
+    Math.min(sleep/8*100,100);
+
+
+    document.getElementById("dashSleepBar")
+    .style.width=percent+"%";
+
+}
+
+
+/* ================= STUDY ================= */
+
+function saveStudy(){
+
+    localStorage.setItem(
+        "lifeflow_study",
+        JSON.stringify(studySessions)
+    );
+
+}
+
+
+function addStudy(){
+
+    const subject =
+    document.getElementById("studySubject").value;
+
+    const hours =
+    parseFloat(
+        document.getElementById("studyHours").value
+    );
+
+
+    if(isNaN(hours) || hours<=0){
+
+        alert("Enter study hours.");
+
+        return;
+    }
+
+
+    studySessions.push({
+
+        subject:subject,
+
+        hours:hours,
+
+        id:Date.now()
+
+    });
+
+
+    saveStudy();
+
+    document.getElementById("studyHours")
+    .value="";
+
+    renderStudy();
+
+}
+
+
+function deleteStudy(id){
+
+    studySessions =
+    studySessions.filter(function(item){
+        return item.id!==id;
+    });
+
+    saveStudy();
+
+    renderStudy();
+
+}
+
+
+function renderStudy(){
+
+    const list =
+    document.getElementById("studyList");
+
+    list.innerHTML="";
+
+
+    let total=0;
+
+
+    studySessions.forEach(function(item){
+
+        total+=item.hours;
+
+
+        const row =
+        document.createElement("div");
+
+        row.className="habit-row";
+
+
+        row.innerHTML=`
+
+            <span>
+                📚 <strong>${item.subject}</strong>
+                <small style="color:#999;">
+                    ${item.hours} hours
+                </small>
+            </span>
+
+            <button
+                class="action-btn"
+                onclick="deleteStudy(${item.id})">
+                🗑️
+            </button>
+
+        `;
+
+
+        list.appendChild(row);
+
+    });
+
+
+    if(studySessions.length===0){
+
+        list.innerHTML=
+        `<p style="color:#aaa;">
+            No study sessions yet.
+        </p>`;
+
+    }
+
+
+    document.getElementById("studyHoursDisplay")
+    .textContent=total.toFixed(1);
+
+    document.getElementById("dashStudy")
+    .textContent=total.toFixed(1)+"h";
+
+    document.getElementById("analyticsStudy")
+    .textContent=total.toFixed(1)+"h";
+
+
+    const percent =
+    Math.min(total/4*100,100);
+
+    document.getElementById("studyProgress")
+    .style.width=percent+"%";
+
+}
+
+
+/* ================= TIMETABLE ================= */
+
+function addSchedule(){
+
+    const subject =
+    prompt("Enter class/activity name:");
+
+    if(!subject) return;
+
+
+    const day =
+    prompt("Enter day (e.g. Monday):");
+
+    if(!day) return;
+
+
+    const time =
+    prompt("Enter time:");
+
+    if(!time) return;
+
+
+    const table =
+    document.getElementById("scheduleTable");
+
+
+    const row =
+    document.createElement("tr");
+
+
+    row.innerHTML=`
+
+        <td>${escapeHTML(time)}</td>
+
+        <td colspan="5">
+            ${escapeHTML(day)} -
+            ${escapeHTML(subject)}
+        </td>
+
+    `;
+
+
+    table.appendChild(row);
+
+}
+
+
+/* ================= FOCUS TIMER ================= */
+
+let timerSeconds=25*60;
+
+let timerInterval=null;
+
+
+function updateTimerDisplay(){
+
+    const minutes =
+    Math.floor(timerSeconds/60);
+
+    const seconds =
+    timerSeconds%60;
+
+
+    document.getElementById("timerDisplay")
+    .textContent =
+    String(minutes).padStart(2,"0")
+    +":"+
+    String(seconds).padStart(2,"0");
+
+}
+
+
+function startTimer(){
+
+    if(timerInterval) return;
+
+
+    timerInterval =
+    setInterval(function(){
+
+        if(timerSeconds<=0){
+
+            clearInterval(timerInterval);
+
+            timerInterval=null;
+
+            alert("Focus session complete! 🎉");
+
+            return;
+        }
+
+
+        timerSeconds--;
+
+        updateTimerDisplay();
+
+    },1000);
+
+}
+
+
+function pauseTimer(){
+
+    clearInterval(timerInterval);
+
+    timerInterval=null;
+
+}
+
+
+function resetTimer(){
+
+    pauseTimer();
+
+    timerSeconds=25*60;
+
+    updateTimerDisplay();
+
+}
+
+
+/* ================= GOALS ================= */
+
+function saveGoals(){
+
+    localStorage.setItem(
+        "lifeflow_goals",
+        JSON.stringify(goals)
+    );
+
+}
+
+
+function addGoal(){
+
+    const name =
+    document.getElementById("goalInput")
+    .value.trim();
+
+    const progress =
+    parseInt(
+        document.getElementById("goalProgress").value
+    );
+
+
+    if(!name){
+
+        alert("Enter a goal.");
+
+        return;
+    }
+
+
+    goals.push({
+
+        name:name,
+
+        progress:
+        isNaN(progress)
+        ? 0
+        : Math.min(Math.max(progress,0),100)
+
+    });
+
+
+    saveGoals();
+
+    document.getElementById("goalInput")
+    .value="";
+
+    document.getElementById("goalProgress")
+    .value="";
+
+    renderGoals();
+
+}
+
+
+function deleteGoal(index){
+
+    goals.splice(index,1);
+
+    saveGoals();
+
+    renderGoals();
+
+}
+
+
+function renderGoals(){
+
+    const list =
+    document.getElementById("goalList");
+
+    list.innerHTML="";
+
+
+    goals.forEach(function(goal,index){
+
+        const div =
+        document.createElement("div");
+
+        div.className="goal";
+
+
+        div.innerHTML=`
+
+            <div class="goal-top">
+
+                <strong>
+                    ${escapeHTML(goal.name)}
+                </strong>
+
+                <span>
+                    ${goal.progress}%
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-bar purple-bar"
+                    style="width:${goal.progress}%">
+                </div>
+
+            </div>
+
+            <button
+                class="btn btn-light"
+                onclick="deleteGoal(${index})">
+                Remove
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+/* ================= CALENDAR ================= */
+
+let calendarDate =
+new Date();
+
+
+function changeMonth(change){
+
+    calendarDate.setMonth(
+        calendarDate.getMonth()+change
+    );
+
+    renderCalendar();
+
+}
+
+
+function renderCalendar(){
+
+    const year =
+    calendarDate.getFullYear();
+
+    const month =
+    calendarDate.getMonth();
+
+
+    const monthNames = [
+        "January","February","March",
+        "April","May","June",
+        "July","August","September",
+        "October","November","December"
+    ];
+
+
+    document.getElementById("calendarMonth")
+    .textContent =
+    monthNames[month]+" "+year;
+
+
+    const container =
+    document.getElementById("calendarDays");
+
+    container.innerHTML="";
+
+
+    const firstDay =
+    new Date(year,month,1).getDay();
+
+
+    const daysInMonth =
+    new Date(year,month+1,0).getDate();
+
+
+    for(let i=0;i<firstDay;i++){
+
+        const empty =
+        document.createElement("div");
+
+        container.appendChild(empty);
+
+    }
+
+
+    const today =
+    new Date();
+
+
+    for(let day=1;day<=daysInMonth;day++){
+
+        const div =
+        document.createElement("div");
+
+        div.className="calendar-day";
+
+
+        if(
+            day===today.getDate() &&
+            month===today.getMonth() &&
+            year===today.getFullYear()
+        ){
+
+            div.classList.add("today");
+
+        }
+
+
+        div.innerHTML =
+        `<strong>${day}</strong>`;
+
+
+        container.appendChild(div);
+
+    }
+
+}
+
+
+/* ================= NOTES ================= */
+
+function saveNotes(){
+
+    localStorage.setItem(
+        "lifeflow_notes",
+        JSON.stringify(notes)
+    );
+
+}
+
+
+function addNote(){
+
+    const title =
+    document.getElementById("noteTitle")
+    .value.trim();
+
+    const text =
+    document.getElementById("noteText")
+    .value.trim();
+
+
+    if(!title || !text){
+
+        alert("Enter title and note.");
+
+        return;
+    }
+
+
+    notes.push({
+
+        title:title,
+
+        text:text,
+
+        id:Date.now()
+
+    });
+
+
+    saveNotes();
+
+    document.getElementById("noteTitle")
+    .value="";
+
+    document.getElementById("noteText")
+    .value="";
+
+    renderNotes();
+
+}
+
+
+function deleteNote(id){
+
+    notes =
+    notes.filter(function(note){
+        return note.id!==id;
+    });
+
+    saveNotes();
+
+    renderNotes();
+
+}
+
+
+function renderNotes(){
+
+    const list =
+    document.getElementById("notesList");
+
+    list.innerHTML="";
+
+
+    notes.forEach(function(note){
+
+        const div =
+        document.createElement("div");
+
+        div.className="note";
+
+
+        div.innerHTML=`
+
+            <button
+                class="action-btn"
+                onclick="deleteNote(${note.id})">
+                🗑️
+            </button>
+
+            <h4>
+                ${escapeHTML(note.title)}
+            </h4>
+
+            <p>
+                ${escapeHTML(note.text)}
+            </p>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+/* ================= SHOPPING ================= */
+
+function saveShopping(){
+
+    localStorage.setItem(
+        "lifeflow_shopping",
+        JSON.stringify(shopping)
+    );
+
+}
+
+
+function addShopping(){
+
+    const input =
+    document.getElementById("shoppingInput");
+
+    const text =
+    input.value.trim();
+
+
+    if(!text){
+
+        alert("Enter an item.");
+
+        return;
+    }
+
+
+    shopping.push({
+
+        text:text,
+
+        completed:false,
+
+        id:Date.now()
+
+    });
+
+
+    saveShopping();
+
+    input.value="";
+
+    renderShopping();
+
+}
+
+
+function toggleShopping(id){
+
+    const item =
+    shopping.find(function(item){
+        return item.id===id;
+    });
+
+
+    if(item){
+
+        item.completed =
+        !item.completed;
+
+    }
+
+
+    saveShopping();
+
+    renderShopping();
+
+}
+
+
+function deleteShopping(id){
+
+    shopping =
+    shopping.filter(function(item){
+        return item.id!==id;
+    });
+
+
+    saveShopping();
+
+    renderShopping();
+
+}
+
+
+function renderShopping(){
+
+    const list =
+    document.getElementById("shoppingList");
+
+    list.innerHTML="";
+
+
+    shopping.forEach(function(item){
+
+        const div =
+        document.createElement("div");
+
+        div.className="shop-item";
+
+
+        div.innerHTML=`
+
+            <input
+                type="checkbox"
+                ${item.completed ? "checked":""}
+                onclick="toggleShopping(${item.id})"
+            >
+
+            <span style="${item.completed ? "text-decoration:line-through;color:#aaa;":""}">
+                ${escapeHTML(item.text)}
+            </span>
+
+            <button
+                class="action-btn"
+                onclick="deleteShopping(${item.id})">
+                🗑️
+            </button>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+/* ================= EXPENSES ================= */
+
+function saveExpenses(){
+
+    localStorage.setItem(
+        "lifeflow_expenses",
+        JSON.stringify(expenses)
+    );
+
+}
+
+
+function addExpense(){
+
+    const name =
+    document.getElementById("expenseName")
+    .value.trim();
+
+    const amount =
+    parseFloat(
+        document.getElementById("expenseAmount").value
+    );
+
+    const category =
+    document.getElementById("expenseCategory").value;
+
+
+    if(!name || isNaN(amount) || amount<=0){
+
+        alert("Enter valid expense details.");
+
+        return;
+    }
+
+
+    expenses.push({
+
+        name:name,
+
+        amount:amount,
+
+        category:category,
+
+        id:Date.now()
+
+    });
+
+
+    saveExpenses();
+
+    document.getElementById("expenseName")
+    .value="";
+
+    document.getElementById("expenseAmount")
+    .value="";
+
+    renderExpenses();
+
+}
+
+
+function deleteExpense(id){
+
+    expenses =
+    expenses.filter(function(item){
+        return item.id!==id;
+    });
+
+    saveExpenses();
+
+    renderExpenses();
+
+}
+
+
+function renderExpenses(){
+
+    const list =
+    document.getElementById("expenseList");
+
+    list.innerHTML="";
+
+
+    let total=0;
+
+
+    expenses.forEach(function(item){
+
+        total+=item.amount;
+
+
+        const div =
+        document.createElement("div");
+
+        div.className="expense-item";
+
+
+        div.innerHTML=`
+
+            <div>
+                <strong>
+                    ${escapeHTML(item.name)}
+                </strong>
+
+                <small style="display:block;color:#999;">
+                    ${item.category}
+                </small>
+            </div>
+
+            <div>
+
+                <strong>
+                    Rs. ${item.amount}
+                </strong>
+
+                <button
+                    class="action-btn"
+                    onclick="deleteExpense(${item.id})">
+                    🗑️
+                </button>
+
+            </div>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+
+    document.getElementById("expenseTotal")
+    .textContent=total.toLocaleString();
+
+    document.getElementById("expenseCount")
+    .textContent=expenses.length;
+
+}
+
+
+/* ================= ANALYTICS ================= */
+
+function renderAnalytics(){
+
+    const completed =
+    tasks.filter(function(task){
+        return task.completed;
+    }).length;
+
+
+    document.getElementById("analyticsTasks")
+    .textContent=completed;
+
+    document.getElementById("analyticsWater")
+    .textContent=water;
+
+    document.getElementById("analyticsSteps")
+    .textContent=steps.toLocaleString();
+
+
+    const studyTotal =
+    studySessions.reduce(
+        function(sum,item){
+            return sum+item.hours;
+        },
+        0
+    );
+
+
+    document.getElementById("analyticsStudy")
+    .textContent=
+    studyTotal.toFixed(1)+"h";
+
+
+    const taskScore =
+    tasks.length
+    ? completed/tasks.length*25
+    : 0;
+
+    const waterScore =
+    Math.min(water/8,1)*25;
+
+    const walkScore =
+    Math.min(steps/10000,1)*25;
+
+    const studyScore =
+    Math.min(studyTotal/4,1)*25;
+
+
+    const balance =
+    Math.round(
+        taskScore+
+        waterScore+
+        walkScore+
+        studyScore
+    );
+
+
+    document.getElementById("balanceProgress")
+    .style.width=balance+"%";
+
+}
+
+
+/* ================= SECURITY ================= */
+
+function escapeHTML(text){
+
+    const div =
+    document.createElement("div");
+
+    div.textContent=text;
+
+    return div.innerHTML;
+
+}
+
+
+/* ================= REFRESH ================= */
+
+function refreshAll(){
+
+    renderTasks();
+
+    renderWater();
+
+    renderWalking();
+
+    renderExercises();
+
+    renderSleep();
+
+    renderStudy();
+
+    renderGoals();
+
+    renderCalendar();
+
+    renderNotes();
+
+    renderShopping();
+
+    renderExpenses();
+
+    renderAnalytics();
+
+    document.getElementById("dashMood")
+    .textContent=mood;
+
+}
+
+
+/* ================= START ================= */
+
+refreshAll();
+
+updateTimerDisplay();
+
+</script>
+
+</body>
+</html>
